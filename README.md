@@ -7,7 +7,7 @@ SahiDaam helps consumers compare products, understand repair quotations, evaluat
 
 ## Technology
 
-- Next.js 15 App Router with TypeScript
+- Next.js 16.5.3 App Router with TypeScript and Turbopack
 - React 19 and Tailwind CSS 4
 - Radix UI components and Lucide icons
 - React Hook Form and Zod validation

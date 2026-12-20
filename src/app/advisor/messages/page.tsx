@@ -17,7 +17,7 @@ export default function AdvisorMessagesPage() {
     e.preventDefault();
     if (!draft.trim() || !active) return;
     addCaseMessage(active.id, {
-      id: `msg-${Date.now()}`,
+      id: `msg-${crypto.randomUUID()}`,
       senderRole: "advisor",
       senderName: "Ananya Deshmukh (Demo Advisor)",
       text: draft.trim(),

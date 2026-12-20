@@ -23,7 +23,7 @@ export default function CustomerRequestDetailPage() {
     e.preventDefault();
     if (!reply.trim()) return;
     addCaseMessage(req.id, {
-      id: `msg-${Date.now()}`,
+      id: `msg-${crypto.randomUUID()}`,
       senderRole: "customer",
       senderName: req.customerName,
       text: reply.trim(),

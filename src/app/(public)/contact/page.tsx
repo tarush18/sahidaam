@@ -41,7 +41,7 @@ export default function ContactPage() {
 
   const onSubmit = (values: ContactFormValues) => {
     addDemoEnquiry({
-      id: `enq-${Date.now()}`,
+      id: `enq-${crypto.randomUUID()}`,
       name: `${values.name} (Demo)`,
       email: values.email,
       topic: values.topic,

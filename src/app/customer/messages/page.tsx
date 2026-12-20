@@ -18,7 +18,7 @@ export default function CustomerMessagesPage() {
     e.preventDefault();
     if (!draft.trim() || !activeCase) return;
     addCaseMessage(activeCase.id, {
-      id: `msg-${Date.now()}`,
+      id: `msg-${crypto.randomUUID()}`,
       senderRole: "customer",
       senderName: activeCase.customerName,
       text: draft.trim(),
