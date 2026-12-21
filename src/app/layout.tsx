@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import { Providers } from "@/components/shared/providers";
@@ -125,6 +126,7 @@ export default function RootLayout({
           ]}
         />
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );
