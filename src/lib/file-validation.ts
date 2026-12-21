@@ -427,8 +427,8 @@ export async function validateAttachmentBatch(
       step: "file-type",
       message:
         locale === "hi"
-          ? "1/3 · file-type से असली बाइनरी फ़ॉर्मैट जाँच रहे हैं..."
-          : "1/3 · Identifying actual binary file format (file-type)...",
+          ? "फ़ाइल फ़ॉर्मैट जाँच रहे हैं..."
+          : "Verifying file format...",
       percent: 15,
     });
 
@@ -456,8 +456,8 @@ export async function validateAttachmentBatch(
         detectedMime: detectedMime || "unknown/unrecognized",
         reason:
           locale === "hi"
-            ? `file-type जाँच फ़ेल: असली फ़ाइल प्रकार (${detectedMime || "अज्ञात"}) स्वीकार्य JPG/PNG/WebP/PDF नहीं है।`
-            : `file-type check failed: actual binary type (${detectedMime || "unknown"}) is not a valid JPG, PNG, WebP, or PDF.`,
+            ? `असली फ़ाइल प्रकार (${detectedMime || "अज्ञात"}) स्वीकार्य JPG/PNG/WebP/PDF नहीं है।`
+            : `Actual file type (${detectedMime || "unknown"}) is not a valid JPG, PNG, WebP, or PDF.`,
       });
       continue;
     }
@@ -549,8 +549,8 @@ export async function validateAttachmentBatch(
         step: "mobilenet",
         message:
           locale === "hi"
-            ? "2/3 · TensorFlow.js MobileNet से इमेज पहचान रहे हैं (पहली बार कुछ सेकंड लग सकते हैं)..."
-            : "2/3 · Classifying image with TensorFlow.js MobileNet (first load downloads model)...",
+            ? "डॉक्यूमेंट की पहचान कर रहे हैं..."
+            : "Checking if this looks like a document...",
         percent: 52,
       });
       const model = await getMobileNetModel();
@@ -587,8 +587,8 @@ export async function validateAttachmentBatch(
         step: "ocr",
         message:
           locale === "hi"
-            ? "3/3 · Tesseract.js से इमेज के अंदर का टेक्स्ट पढ़ रहे हैं..."
-            : "3/3 · Reading text inside image using Tesseract.js OCR...",
+            ? "इमेज में लिखा टेक्स्ट पढ़ रहे हैं..."
+            : "Checking readable text inside image...",
         percent: 78,
       });
       const worker = await getOcrWorker();

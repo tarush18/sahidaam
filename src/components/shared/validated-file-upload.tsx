@@ -7,9 +7,6 @@ import {
   FileText,
   Loader2,
   Paperclip,
-  ScanSearch,
-  ShieldCheck,
-  Sparkles,
   Trash2,
   XCircle,
 } from "lucide-react";
@@ -54,7 +51,7 @@ export function ValidatedFileUpload({
     setValidating(true);
     setProgressPct(5);
     setProgressText(
-      locale === "hi" ? "फ़ाइल जाँच शुरू हो रही है..." : "Starting validation..."
+      locale === "hi" ? "फ़ाइल जाँच शुरू हो रही है..." : "Checking your file..."
     );
     setRejected([]);
     try {
@@ -76,8 +73,8 @@ export function ValidatedFileUpload({
         } else {
           toast.success(
             locale === "hi"
-              ? `${result.accepted.length} फ़ाइल(स) file-type, AI और OCR जाँच में पास हुईं।`
-              : `${result.accepted.length} file(s) passed file-type, AI & OCR checks.`
+              ? `${result.accepted.length} फ़ाइल(स) सफलतापूर्वक जुड़ गईं।`
+              : `${result.accepted.length} file(s) checked and attached.`
           );
         }
       }
@@ -86,7 +83,7 @@ export function ValidatedFileUpload({
         toast.error(
           locale === "hi"
             ? `${result.rejected.length} फ़ाइल(स) अस्वीकार हुईं।`
-            : `${result.rejected.length} file(s) rejected by Level 2 check.`
+            : `${result.rejected.length} file(s) could not be accepted.`
         );
       }
     } finally {
@@ -142,8 +139,8 @@ export function ValidatedFileUpload({
         <span className="text-sm font-semibold text-[#11392F]">
           {validating
             ? locale === "hi"
-              ? "AI + OCR जाँच चल रही है..."
-              : "Running AI + OCR verification..."
+              ? "फ़ाइल जाँची जा रही है..."
+              : "Checking your file..."
             : title ??
               (locale === "hi"
                 ? "बिल की फ़ोटो, स्क्रीनशॉट या PDF चुनें"
@@ -155,20 +152,6 @@ export function ValidatedFileUpload({
               ? `JPG, PNG, WebP, PDF · अधिकतम 10 MB · अधिकतम ${FILE_UPLOAD_LIMITS.maxFiles} फ़ाइलें`
               : `JPG, PNG, WebP, PDF · Max 10 MB each · Up to ${FILE_UPLOAD_LIMITS.maxFiles} files`)}
         </span>
-        <div className="flex flex-wrap justify-center gap-1.5 pt-1">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-[#11392F] border border-[#d6e4dc]">
-            <ShieldCheck className="h-3 w-3 shrink-0" />
-            file-type
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-[#11392F] border border-[#d6e4dc]">
-            <Sparkles className="h-3 w-3 shrink-0" />
-            TensorFlow.js MobileNet
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-[#11392F] border border-[#d6e4dc]">
-            <ScanSearch className="h-3 w-3 shrink-0" />
-            Tesseract.js OCR
-          </span>
-        </div>
         <input
           type="file"
           multiple
@@ -191,8 +174,8 @@ export function ValidatedFileUpload({
           </div>
           <p className="text-[10.5px] text-[#4c6159]">
             {locale === "hi"
-              ? "पहली बार TensorFlow मॉडल और OCR डेटा डाउनलोड होने में 5–15 सेकंड लग सकते हैं; अगली फ़ाइल तेज़ होगी।"
-              : "First check downloads MobileNet & OCR language data inside your browser (~5–15s); subsequent files are faster."}
+              ? "पहली फ़ाइल की जाँच में कुछ सेकंड लग सकते हैं।"
+              : "The first file check may take a few seconds."}
           </p>
         </div>
       ) : null}
@@ -216,32 +199,19 @@ export function ValidatedFileUpload({
                 className="rounded-lg border border-red-200/80 bg-white/90 p-3 space-y-2"
               >
                 <p>
-                  <strong>[{r.level}] {r.name}:</strong> {r.reason}
+                  <strong>{r.name}:</strong> {r.reason}
                 </p>
 
                 {r.detectedMime ? (
                   <p className="text-[11px] text-red-800/90">
-                    <strong>file-type:</strong> {r.detectedMime}
+                    <strong>{locale === "hi" ? "फ़ाइल प्रकार:" : "File type:"}</strong> {r.detectedMime}
                   </p>
-                ) : null}
-
-                {r.aiPredictions && r.aiPredictions.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5">
-                    {r.aiPredictions.slice(0, 3).map((p) => (
-                      <span
-                        key={p.className}
-                        className="rounded-md bg-red-100 px-2 py-0.5 text-[10.5px] font-medium text-red-900"
-                      >
-                        AI: {p.className} ({Math.round(p.probability * 100)}%)
-                      </span>
-                    ))}
-                  </div>
                 ) : null}
 
                 {r.ocrWordCount !== undefined ? (
                   <p className="text-[10.5px] text-red-800/85">
-                    <strong>OCR:</strong> {r.ocrWordCount} words ·{" "}
-                    {r.ocrKeywordsFound?.length ?? 0} billing keywords
+                    <strong>{locale === "hi" ? "पढ़ा गया टेक्स्ट:" : "Readable text:"}</strong> {r.ocrWordCount} words ·{" "}
+                    {r.ocrKeywordsFound?.length ?? 0} bill terms
                     {r.ocrSnippet ? ` — "${r.ocrSnippet.slice(0, 90)}"` : ""}
                   </p>
                 ) : null}
@@ -313,8 +283,8 @@ export function ValidatedFileUpload({
                             ? "चेतावनी के साथ जुड़ा"
                             : "Needs Review"
                           : locale === "hi"
-                          ? "AI + OCR सत्यापित (Level 2)"
-                          : "AI + OCR Passed (Level 2)"}
+                          ? "फ़ाइल जाँच पास"
+                          : "Document Checked"}
                       </Badge>
                     </div>
 
@@ -335,26 +305,13 @@ export function ValidatedFileUpload({
                   </button>
                 </div>
 
-                {/* AI Predictions */}
-                {file.aiPredictions && file.aiPredictions.length > 0 ? (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10.5px] font-semibold text-[#11392F]">MobileNet:</span>
-                    {file.aiPredictions.slice(0, 3).map((p) => (
-                      <span
-                        key={p.className}
-                        className="rounded-md bg-[#EAF6F0] px-2 py-0.5 text-[10.5px] font-medium text-[#11392F]"
-                      >
-                        {p.className} {Math.round(p.probability * 100)}%
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-
-                {/* OCR Readout */}
+                {/* Extracted Text Preview */}
                 {file.ocrWordCount !== undefined ? (
                   <div className="rounded-lg border border-[#e3eae5] bg-[#f8fbf9] p-2.5 text-[11px] space-y-1 text-[#354b43]">
                     <p>
-                      <strong className="text-[#11392F]">Tesseract OCR:</strong>{" "}
+                      <strong className="text-[#11392F]">
+                        {locale === "hi" ? "फ़ाइल में मिला टेक्स्ट:" : "Text detected:"}
+                      </strong>{" "}
                       {file.ocrWordCount} words ·{" "}
                       {file.ocrNumbersFound ?? 0} numbers
                       {file.ocrKeywordsFound && file.ocrKeywordsFound.length > 0 ? (
@@ -390,8 +347,8 @@ export function ValidatedFileUpload({
 
       <p className="text-[11px] leading-relaxed text-[#5e726b]">
         {locale === "hi"
-          ? "तीनों जाँचें (file-type, TensorFlow.js MobileNet और Tesseract.js OCR) सीधे आपके ब्राउज़र में चलती हैं — फ़ाइल कहीं अपलोड नहीं होती। अंतिम समीक्षा (Level 3) हमारे विशेषज्ञ करेंगे।"
-          : "All three checks (file-type, TensorFlow.js MobileNet, and Tesseract.js OCR) run locally in your browser — nothing is uploaded to a server. Final verification (Level 3) is performed by our human advisor."}
+          ? "हम फ़ाइल की गुणवत्ता और स्पष्टता पहले ही जाँच लेते हैं। अंतिम सत्यापन हमारे विशेषज्ञ द्वारा किया जाएगा।"
+          : "Files are checked automatically for format and clarity. Final review is done by our independent advisor."}
       </p>
     </div>
   );

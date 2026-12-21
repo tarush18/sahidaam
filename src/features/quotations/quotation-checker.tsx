@@ -34,6 +34,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { DynamicIcon } from "@/components/shared/dynamic-icon";
+import { IndiaLocationSelect } from "@/components/shared/india-location-select";
 import { ValidatedFileUpload } from "@/components/shared/validated-file-upload";
 import { mockCategories } from "@/mocks/categories";
 import { useLocale } from "@/hooks/use-locale";
@@ -1048,7 +1049,7 @@ export function QuotationCheckerTool() {
                 </p>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="dr-name">
                     {locale === "hi" ? "आपका नाम (वैकल्पिक)" : "Your Name (Optional)"}
@@ -1060,18 +1061,12 @@ export function QuotationCheckerTool() {
                     placeholder="e.g. Aarav"
                   />
                 </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="dr-city">
-                    {locale === "hi" ? "शहर *" : "City *"}
-                  </Label>
-                  <Input
-                    id="dr-city"
-                    value={customerCity}
-                    onChange={(e) => setCustomerCity(e.target.value)}
-                    placeholder="e.g. Jaipur"
-                    required
-                  />
-                </div>
+                <IndiaLocationSelect
+                  idPrefix="qc"
+                  required
+                  value={customerCity}
+                  onChange={setCustomerCity}
+                />
               </div>
 
               <div className="space-y-1.5">

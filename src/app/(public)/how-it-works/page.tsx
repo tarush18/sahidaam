@@ -76,8 +76,8 @@ export default function HowItWorksPage() {
             <p className="text-sm text-[#d1e4dc] flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-[#F3C755] shrink-0" />
               {locale === "hi"
-                ? "हमारे सरल 7-चरणीय फ़ॉर्म में अपनी ज़रूरी जानकारी साझा करें।"
-                : "Share the relevant details through our simple 7-step consultation form."}
+                ? "हमारे सरल निर्देशित फ़ॉर्म में केवल ज़रूरी जानकारी साझा करें।"
+                : "Share only the relevant details through our simple guided consultation form."}
             </p>
           </div>
           <Button asChild size="lg" variant="gold">

@@ -19,8 +19,8 @@ export default function AskPage() {
         }
         subtitle={
           locale === "hi"
-            ? "अपनी ज़रूरत और खर्च से जुड़ी जानकारी हमारे 7-चरणीय सलाह फ़ॉर्म में साझा करें।"
-            : "Share the details of your decision through our 7-step independent advisory request form."
+            ? "अपनी चुनी हुई सेवा और श्रेणी के अनुसार ज़रूरी जानकारी हमारे निर्देशित सलाह फ़ॉर्म में साझा करें।"
+            : "Share only the details relevant to your selected service and category through our guided advisory form."
         }
       />
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
