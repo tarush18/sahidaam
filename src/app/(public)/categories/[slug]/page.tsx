@@ -136,6 +136,35 @@ export default function CategoryDetailPage() {
             </div>
           </section>
         ) : null}
+
+        {/* Internal Tool Links for Strong Topical Cluster */}
+        <section className="rounded-2xl border border-[#d6e4dc] bg-[#EAF6F0] p-6 space-y-4">
+          <h2 className="text-lg font-bold text-[#11392F]">
+            {locale === "hi"
+              ? `${lt(category.title)} के लिए उपयोगी इंटरएक्टिव टूल्स`
+              : `Helpful tools for ${lt(category.title)} decisions`}
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-3 text-sm">
+            <Link
+              href="/compare"
+              className="rounded-xl border border-[#c7dfd2] bg-white p-4 font-semibold text-[#11392F] hover:border-[#11392F]/40 transition-colors"
+            >
+              {locale === "hi" ? "दो मॉडलों की तुलना करें →" : "Compare shortlisted models →"}
+            </Link>
+            <Link
+              href="/quotation-check"
+              className="rounded-xl border border-[#c7dfd2] bg-white p-4 font-semibold text-[#11392F] hover:border-[#11392F]/40 transition-colors"
+            >
+              {locale === "hi" ? "रिपेयर कोटेशन जाँचें →" : "Check repair quotation →"}
+            </Link>
+            <Link
+              href="/repair-vs-replace"
+              className="rounded-xl border border-[#c7dfd2] bg-white p-4 font-semibold text-[#11392F] hover:border-[#11392F]/40 transition-colors"
+            >
+              {locale === "hi" ? "रिपेयर बनाम रिप्लेस →" : "Repair vs replace calculator →"}
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

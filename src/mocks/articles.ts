@@ -272,4 +272,307 @@ export const mockArticles: ArticleItem[] = [
       },
     ],
   },
+  {
+    id: "art-7",
+    slug: "3-star-vs-5-star-ac-which-to-buy-india",
+    type: "buying_guide",
+    categorySlug: "air-conditioners",
+    title: {
+      en: "3-Star vs 5-Star AC in India: Which Split AC Should You Buy?",
+      hi: "3-स्टार बनाम 5-स्टार AC: आपके घर के लिए कौन-सा AC सही है?",
+    },
+    summary: {
+      en: "Compare tonnage sizing, daily usage hours, installation extras, copper coil checks and stabilizer needs before buying a split AC.",
+      hi: "कमरे के आकार, रोज़ के उपयोग घंटों, इंस्टॉलेशन खर्च और कॉपर कॉइल जाँच के आधार पर सही AC चुनें।",
+    },
+    readTime: { en: "5 min read", hi: "5 मिनट पठन" },
+    publishedLabel: { en: "Buying Guide", hi: "खरीद गाइड" },
+    authorLabel: { en: "SahiDaam Editorial Team", hi: "SahiDaam संपादकीय टीम" },
+    image: "/images/ac-scenario.jpg",
+    tags: ["AC buying guide India", "3 star vs 5 star AC", "split AC checklist", "AC tonnage"],
+    sections: [
+      {
+        heading: { en: "Match daily running hours, not showroom claims", hi: "शोरूम दावे नहीं, अपने रोज़ के उपयोग घंटे देखें" },
+        paragraphs: [
+          {
+            en: "If an AC runs lightly (2–4 hours a day for a few summer months), the upfront price gap of a 5-star unit may take many years to recover. Heavy daily use (7+ hours or top-floor heat) usually benefits more from higher efficiency.",
+            hi: "यदि AC दिन में सिर्फ 2–4 घंटे चलता है तो 5-स्टार की अतिरिक्त कीमत वसूल होने में कई साल लग सकते हैं। रोज़ 7+ घंटे या टॉप फ़्लोर के लिए अधिक दक्षता वाला मॉडल बेहतर रहता है।",
+          },
+        ],
+        bullets: [
+          { en: "Room size, floor height and direct afternoon sun affect tonnage", hi: "कमरे का आकार, मंज़िल और सीधी धूप से सही टन क्षमता तय होती है" },
+          { en: "Confirm what installation includes: stand, copper pipe per foot and drain pipe", hi: "इंस्टॉलेशन में ब्रैकेट, अतिरिक्त कॉपर पाइप और ड्रेन पाइप का शुल्क पहले पूछें" },
+        ],
+      },
+      {
+        heading: { en: "Check PCB and compressor warranty exclusions", hi: "PCB और कंप्रेसर वारंटी के नियम पढ़ें" },
+        paragraphs: [
+          {
+            en: "Long compressor warranties often exclude gas refilling, labour charges or annual preventive service requirements. Confirm written PCB coverage duration before paying.",
+            hi: "लंबी कंप्रेसर वारंटी में अक्सर गैस रिफिल, लेबर शुल्क या वार्षिक सर्विस शर्तें अलग होती हैं। खरीद से पहले PCB वारंटी अवधि लिखित में जाँचें।",
+          },
+        ],
+      },
+    ],
+    checklist: [
+      { en: "Measured room sq. ft. & ceiling heat check", hi: "कमरे का सही आकार और धूप की स्थिति" },
+      { en: "Exact copper pipe rate per foot written upfront", hi: "अतिरिक्त कॉपर पाइप का प्रति फ़ीट रेट पहले से स्पष्ट" },
+      { en: "Written PCB + compressor warranty conditions", hi: "PCB और कंप्रेसर वारंटी की लिखित शर्तें" },
+    ],
+  },
+  {
+    id: "art-8",
+    slug: "laptop-buying-guide-students-office-india",
+    type: "buying_guide",
+    categorySlug: "laptops",
+    title: {
+      en: "Laptop Buying Checklist for Students & Office Use in India",
+      hi: "छात्रों और ऑफिस के लिए लैपटॉप खरीदने से पहले ज़रूरी चेकलिस्ट",
+    },
+    summary: {
+      en: "Avoid underpowered CPUs and soldered RAM traps. Focus on display clarity, battery life, hinge durability and upgradeability.",
+      hi: "कमज़ोर प्रोसेसर और नॉन-अपग्रेडेबल RAM से बचें। स्क्रीन, बैटरी, हिंज और सर्विस सपोर्ट पर ध्यान दें।",
+    },
+    readTime: { en: "5 min read", hi: "5 मिनट पठन" },
+    publishedLabel: { en: "Buying Guide", hi: "खरीद गाइड" },
+    authorLabel: { en: "SahiDaam Editorial Team", hi: "SahiDaam संपादकीय टीम" },
+    image: "/images/buying-advice.jpg",
+    tags: ["laptop buying guide India", "student laptop checklist", "office laptop", "RAM SSD upgrade"],
+    sections: [
+      {
+        heading: { en: "Check upgradeability before paying", hi: "खरीदने से पहले अपग्रेड विकल्प जाँचें" },
+        paragraphs: [
+          {
+            en: "Many slim laptops solder RAM directly onto the motherboard. Checking whether RAM and SSD can be upgraded later helps your laptop remain usable for 4+ years without an early replacement.",
+            hi: "कई पतले लैपटॉप में RAM मदरबोर्ड पर फ़िक्स (soldered) होती है। पहले से जान लें कि RAM और SSD बाद में बढ़ाई जा सकती हैं या नहीं।",
+          },
+        ],
+        bullets: [
+          { en: "Check processor generation year, not only i3/i5/i7 labels", hi: "सिर्फ i3/i5/i7 नाम नहीं, प्रोसेसर की जनरेशन भी जाँचें" },
+          { en: "Verify local service-centre reach and charger availability", hi: "अपने शहर में सर्विस सेंटर और चार्जर उपलब्धता देखें" },
+        ],
+      },
+    ],
+    checklist: [
+      { en: "Confirmed RAM/SSD upgrade slots", hi: "RAM और SSD अपग्रेड स्लॉट की पुष्टि" },
+      { en: "Display brightness & keyboard comfort tested", hi: "डिस्प्ले ब्राइटनेस और कीबोर्ड सुविधा" },
+      { en: "Standard warranty vs extended plan exclusions", hi: "स्टैंडर्ड और एक्सटेंडेड वारंटी के अपवाद" },
+    ],
+  },
+  {
+    id: "art-9",
+    slug: "tv-panel-repair-vs-replace-buying-guide-india",
+    type: "repair_guide",
+    categorySlug: "television",
+    title: {
+      en: "Smart TV Buying Size & Panel Repair vs Replace Guide (India)",
+      hi: "स्मार्ट TV साइज़ कैसे चुनें और पैनल रिपेयर बनाम नया TV गाइड",
+    },
+    summary: {
+      en: "Pick the right TV screen size for your viewing distance and understand why panel replacement quotes need careful comparison.",
+      hi: "देखने की दूरी के अनुसार सही TV साइज़ चुनें और महँगे पैनल रिपेयर कोटेशन की समझदारी से तुलना करें।",
+    },
+    readTime: { en: "4 min read", hi: "4 मिनट पठन" },
+    publishedLabel: { en: "Repair & Buying Guide", hi: "रिपेयर व खरीद गाइड" },
+    authorLabel: { en: "SahiDaam Editorial Team", hi: "SahiDaam संपादकीय टीम" },
+    image: "/images/warranty-guidance.jpg",
+    tags: ["TV panel repair vs replace", "smart TV buying guide India", "43 inch vs 50 inch TV"],
+    sections: [
+      {
+        heading: { en: "Compare panel cost against remaining TV value", hi: "पैनल खर्च को TV की उम्र और नए दाम से मिलाएँ" },
+        paragraphs: [
+          {
+            en: "The display panel makes up a major share of any television's cost. Before approving a panel quote, confirm exact written panel warranty and compare the net difference against a comparable new model with full warranty.",
+            hi: "TV की कुल लागत का बड़ा हिस्सा उसका डिस्प्ले पैनल होता है। रिपेयर मंज़ूर करने से पहले पैनल की लिखित वारंटी और नए TV के कुल अंतर की तुलना करें।",
+          },
+        ],
+      },
+      {
+        heading: { en: "Match screen size to room seating distance", hi: "बैठने की दूरी के अनुसार स्क्रीन साइज़ चुनें" },
+        paragraphs: [
+          {
+            en: "Store walls make small TVs look tiny and bright demo modes hide glare. Measure actual sofa-to-wall distance and check panel brightness under normal home lighting before buying.",
+            hi: "शोरूम की चमकदार लाइटिंग से घर का अनुभव अलग होता है। खरीद से पहले सोफे से दीवार की सही दूरी नापें और वारंटी में पैनल कवर की पुष्टि करें।",
+          },
+        ],
+      },
+    ],
+    checklist: [
+      { en: "Written panel warranty duration on repair bill", hi: "रिपेयर बिल पर पैनल वारंटी अवधि" },
+      { en: "Verified motherboard vs backlight vs panel diagnosis", hi: "मदरबोर्ड, बैकलाइट या पैनल — सही समस्या की पुष्टि" },
+      { en: "Measured sofa-to-TV viewing distance", hi: "सोफे से TV की वास्तविक दूरी" },
+    ],
+  },
+  {
+    id: "art-10",
+    slug: "refrigerator-buying-and-cooling-repair-guide-india",
+    type: "buying_guide",
+    categorySlug: "refrigerators",
+    title: {
+      en: "Refrigerator Buying & Cooling Repair Quotation Checklist (India)",
+      hi: "फ्रिज खरीद और कूलिंग रिपेयर कोटेशन चेकलिस्ट",
+    },
+    summary: {
+      en: "Right capacity by family size, single vs double door trade-offs, and questions to ask before approving a compressor quote.",
+      hi: "परिवार के अनुसार सही फ्रिज क्षमता चुनें और कंप्रेसर रिपेयर बिल मंज़ूर करने से पहले ज़रूरी सवाल पूछें।",
+    },
+    readTime: { en: "4 min read", hi: "4 मिनट पठन" },
+    publishedLabel: { en: "Buying Guide", hi: "खरीद गाइड" },
+    authorLabel: { en: "SahiDaam Editorial Team", hi: "SahiDaam संपादकीय टीम" },
+    image: "/images/warranty-guidance.jpg",
+    tags: ["refrigerator buying guide India", "fridge compressor repair", "double door fridge"],
+    sections: [
+      {
+        heading: { en: "Cooling loss is not always a dead compressor", hi: "हर कूलिंग समस्या कंप्रेसर खराब होने से नहीं होती" },
+        paragraphs: [
+          {
+            en: "Thermostats, starter relays, door gaskets and defrost heaters can stop cooling at a fraction of compressor replacement cost. Always ask which component failed during testing.",
+            hi: "थर्मोस्टैट, स्टार्टर रिले, डोर रबर या डीफ़्रॉस्ट हीटर की खराबी भी कूलिंग रोक सकती है। कंप्रेसर बदलने से पहले जाँच का कारण पूछें।",
+          },
+        ],
+      },
+    ],
+    checklist: [
+      { en: "Starter relay / thermostat tested before compressor quote", hi: "कंप्रेसर से पहले रिले और थर्मोस्टैट जाँच" },
+      { en: "10-yr compressor warranty labour & gas rules clarified", hi: "कंप्रेसर वारंटी में गैस व लेबर शुल्क की स्पष्टता" },
+    ],
+  },
+  {
+    id: "art-11",
+    slug: "front-load-vs-top-load-washing-machine-india",
+    type: "buying_guide",
+    categorySlug: "washing-machines",
+    title: {
+      en: "Front-Load vs Top-Load Washing Machine: Honest Indian Home Checklist",
+      hi: "फ्रंट-लोड बनाम टॉप-लोड वॉशिंग मशीन: सही चुनाव कैसे करें",
+    },
+    summary: {
+      en: "Compare water pressure, hard-water care, detergent costs, drum repairs and installation space before choosing a washer.",
+      hi: "पानी का दबाव, हार्ड वाटर, डिटर्जेंट खर्च और ड्रम रिपेयर की तुलना कर सही वॉशिंग मशीन चुनें।",
+    },
+    readTime: { en: "5 min read", hi: "5 मिनट पठन" },
+    publishedLabel: { en: "Buying Guide", hi: "खरीद गाइड" },
+    authorLabel: { en: "SahiDaam Editorial Team", hi: "SahiDaam संपादकीय टीम" },
+    image: "/images/buying-advice.jpg",
+    tags: ["front load vs top load India", "washing machine buying guide", "drum repair cost"],
+    sections: [
+      {
+        heading: { en: "Check home water pressure & hardness first", hi: "पहले घर के पानी का दबाव और कठोरता जाँचें" },
+        paragraphs: [
+          {
+            en: "Front-load machines generally clean thoroughly and use less water, while top-load machines handle low water pressure, frequent pause/add-clothes use and simpler servicing well.",
+            hi: "फ्रंट-लोड मशीनें सामान्यतः कम पानी में बेहतर धुलाई देती हैं, वहीं टॉप-लोड कम पानी के दबाव और आसान रखरखाव में सुविधाजनक रहती हैं।",
+          },
+        ],
+      },
+    ],
+    checklist: [
+      { en: "Tap water pressure & borewell hardness checked", hi: "नल के पानी का दबाव और हार्ड वाटर स्थिति" },
+      { en: "Written motor & drum repair warranty reviewed", hi: "मोटर और ड्रम वारंटी की लिखित शर्तें" },
+    ],
+  },
+  {
+    id: "art-12",
+    slug: "ro-water-purifier-tds-and-amc-guide-india",
+    type: "buying_guide",
+    categorySlug: "ro-water-purifiers",
+    title: {
+      en: "RO Water Purifier TDS Guide & AMC Fine-Print Checklist (India)",
+      hi: "RO वाटर प्यूरीफायर TDS गाइड और AMC से पहले ज़रूरी जाँच",
+    },
+    summary: {
+      en: "Check whether your home actually needs RO based on input TDS, and separate essential filters from expensive annual AMC add-ons.",
+      hi: "अपने पानी के TDS के अनुसार जानें कि RO ज़रूरी है या नहीं, और AMC की छुपी शर्तों को साफ समझें।",
+    },
+    readTime: { en: "4 min read", hi: "4 मिनट पठन" },
+    publishedLabel: { en: "Buying Guide", hi: "खरीद गाइड" },
+    authorLabel: { en: "SahiDaam Editorial Team", hi: "SahiDaam संपादकीय टीम" },
+    image: "/images/warranty-guidance.jpg",
+    tags: ["RO water purifier buying guide", "TDS check India", "RO AMC checklist"],
+    sections: [
+      {
+        heading: { en: "Know your TDS reading before buying", hi: "खरीदने से पहले पानी का TDS जानें" },
+        paragraphs: [
+          {
+            en: "Choosing an RO system blindly can waste water and add recurring filter expenses when municipal supply is already low-TDS. Always check source water TDS and ask what an AMC truly includes.",
+            hi: "कम TDS वाले सप्लाई पानी पर बिना ज़रूरत RO लगाने से पानी और सालाना फ़िल्टर खर्च दोनों बढ़ सकते हैं। AMC लेने से पहले लिखित शर्तें पढ़ें।",
+          },
+        ],
+      },
+    ],
+    checklist: [
+      { en: "Input water TDS tested from source", hi: "स्रोत पानी की TDS रीडिंग की जाँच" },
+      { en: "AMC explicitly lists membrane, pump & SMPS coverage", hi: "AMC में मेम्ब्रेन, पंप और SMPS कवर की स्पष्टता" },
+    ],
+  },
+  {
+    id: "art-13",
+    slug: "new-and-used-car-buying-checklist-india",
+    type: "buying_guide",
+    categorySlug: "cars",
+    title: {
+      en: "New Car On-Road Quote & Used Car Inspection Checklist (India)",
+      hi: "नई कार ऑन-रोड कोटेशन और पुरानी कार खरीदने की चेकलिस्ट",
+    },
+    summary: {
+      en: "Spot optional dealer handling/accessory bundles on new car quotes and verify RC, challans, hypothecation and service history on used cars.",
+      hi: "नई कार के कोटेशन में वैकल्पिक एक्सेसरीज़ पहचानें और पुरानी कार लेते समय RC, चालान व सर्विस रिकॉर्ड जाँचें।",
+    },
+    readTime: { en: "6 min read", hi: "6 मिनट पठन" },
+    publishedLabel: { en: "Buying Guide", hi: "खरीद गाइड" },
+    authorLabel: { en: "SahiDaam Editorial Team", hi: "SahiDaam संपादकीय टीम" },
+    image: "/images/buying-advice.jpg",
+    tags: ["new car buying checklist India", "used car inspection India", "on road price breakup"],
+    sections: [
+      {
+        heading: { en: "Break down the dealer proforma invoice", hi: "डीलर प्रोफ़ॉर्मा इनवॉइस को अलग-अलग समझें" },
+        paragraphs: [
+          {
+            en: "Compare ex-showroom price, road tax/registration, insurance quotes (including outside quotes), optional accessory kits and extended warranties independently before signing.",
+            hi: "एक्स-शोरूम कीमत, रजिस्ट्रेशन, इंश्योरेंस (बाहरी कोटेशन सहित), एक्सेसरीज़ पैक और एक्सटेंडेड वारंटी की अलग-अलग तुलना करें।",
+          },
+        ],
+      },
+    ],
+    checklist: [
+      { en: "Insurance add-ons & outside quote compared", hi: "इंश्योरेंस ऐड-ऑन और बाहरी कोटेशन की तुलना" },
+      { en: "Used car RC, loan NOC & pending challans verified", hi: "पुरानी कार के लिए RC, NOC और चालान की जाँच" },
+      { en: "Independent mechanic inspection before token money", hi: "टोकन से पहले स्वतंत्र मैकेनिक जाँच" },
+    ],
+  },
+  {
+    id: "art-14",
+    slug: "home-electrical-wiring-quotation-guide-india",
+    type: "repair_guide",
+    categorySlug: "electrical-services",
+    title: {
+      en: "How to Compare Home Electrical Wiring & Inverter Quotations in India",
+      hi: "घर की इलेक्ट्रिकल वायरिंग और इन्वर्टर कोटेशन की तुलना कैसे करें",
+    },
+    summary: {
+      en: "Ask contractors to separate labour from material, specify wire gauges and MCB/RCCB brands clearly, and pair with licensed on-site safety checks.",
+      hi: "ठेकेदार से लेबर व सामग्री अलग लिखवाएँ, वायर गेज और MCB ब्रांड स्पष्ट रखें और लाइसेंस्ड जाँच ज़रूर कराएँ।",
+    },
+    readTime: { en: "4 min read", hi: "4 मिनट पठन" },
+    publishedLabel: { en: "Quotation Guide", hi: "कोटेशन गाइड" },
+    authorLabel: { en: "SahiDaam Editorial Team", hi: "SahiDaam संपादकीय टीम" },
+    image: "/images/ac-scenario.jpg",
+    tags: ["electrical wiring quotation India", "inverter buying guide", "MCB wire gauge"],
+    sections: [
+      {
+        heading: { en: "Never compare two lump-sum electrical quotes", hi: "दो एकमुश्त इलेक्ट्रिकल कोटेशन की सीधी तुलना न करें" },
+        paragraphs: [
+          {
+            en: "One contractor may quote thin wires or unbranded switches while another quotes flame-retardant cables and branded RCCB protection. Standardize specs first so comparison stays fair.",
+            hi: "अलग-अलग ठेकेदार अलग गुणवत्ता की वायर और स्विच का अंदाज़ा लगाते हैं। सही तुलना के लिए पहले वायर गेज, ब्रांड और पॉइंट संख्या समान करें।",
+          },
+        ],
+      },
+    ],
+    checklist: [
+      { en: "Material vs labour rates separated", hi: "सामग्री और लेबर शुल्क अलग-अलग लिखे हों" },
+      { en: "Exact wire gauge (sq.mm) & MCB/RCCB brand specified", hi: "वायर गेज (sq.mm) और MCB/RCCB ब्रांड स्पष्ट" },
+      { en: "Final safety inspection by licensed electrician", hi: "लाइसेंस्ड इलेक्ट्रीशियन से अंतिम सुरक्षा जाँच" },
+    ],
+  },
 ];
