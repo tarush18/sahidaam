@@ -36,6 +36,8 @@ import {
 import { DynamicIcon } from "@/components/shared/dynamic-icon";
 import { IndiaLocationSelect } from "@/components/shared/india-location-select";
 import { ValidatedFileUpload } from "@/components/shared/validated-file-upload";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-float";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { mockCategories } from "@/mocks/categories";
 import { useLocale } from "@/hooks/use-locale";
 import { useMockStore } from "@/hooks/use-mock-store";
@@ -287,6 +289,8 @@ export function QuotationCheckerTool() {
   const [requestOpen, setRequestOpen] = useState(false);
   const [customerCity, setCustomerCity] = useState("");
   const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [customerEmail, setCustomerEmail] = useState("");
   const [mode, setMode] = useState<ConsultationMode>("audio");
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
@@ -438,8 +442,20 @@ export function QuotationCheckerTool() {
 
   const handleDirectRequestSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (customerName.trim().length < 2) {
+      toast.error(locale === "hi" ? "कृपया अपना नाम लिखें।" : "Please enter your name.");
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(customerPhone.trim())) {
+      toast.error(
+        locale === "hi"
+          ? "कृपया 10 अंकों का सही WhatsApp / मोबाइल नंबर लिखें।"
+          : "Please enter a valid 10-digit WhatsApp / mobile number."
+      );
+      return;
+    }
     if (!customerCity.trim()) {
-      toast.error(locale === "hi" ? "कृपया अपना शहर लिखें।" : "Please enter your city.");
+      toast.error(locale === "hi" ? "कृपया अपना राज्य व शहर चुनें।" : "Please select your state and city.");
       return;
     }
 
@@ -454,6 +470,9 @@ export function QuotationCheckerTool() {
       vendorNote.trim() ||
         `Quotation review requested for ${selectedCategory.title.en}.`,
       amountNum ? `Quoted amount: ${formatINR(amountNum)}.` : "",
+      `Contact: ${customerName.trim()} | +91 ${customerPhone.trim()}${
+        customerEmail.trim() ? ` | ${customerEmail.trim()}` : ""
+      }.`,
       missingChecks.length > 0
         ? `Items missing/unclear on bill (${missingChecks.length}): ${missingSummary}.`
         : "Customer ticked all standard checklist points and still wants human verification.",
@@ -465,7 +484,7 @@ export function QuotationCheckerTool() {
       id: `req-${Date.now()}`,
       referenceCode: ref,
       customerId: "cust-101",
-      customerName: customerName.trim() ? `${customerName.trim()} (Demo)` : "Aarav Sharma (Demo)",
+      customerName: customerName.trim(),
       customerCity: customerCity.trim(),
       serviceSlug: "quotation-verification",
       categorySlug,
@@ -974,6 +993,36 @@ export function QuotationCheckerTool() {
               ? "विशेषज्ञ से जाँच कराएँ"
               : "Send to Expert for Review"}
           </Button>
+          {(() => {
+            const waQuoteUrl = getWhatsAppUrl(
+              [
+                "Namaste SahiDaam! Please review my quotation:",
+                `Category: ${selectedCategory.title.en}`,
+                quotedAmount ? `Quoted Amount: ${formatINR(Number(quotedAmount))}` : "",
+                `Unclear / missing points flagged: ${missingChecks.length}`,
+                vendorNote.trim() ? `Note: ${vendorNote.trim()}` : "",
+                attachments.length > 0
+                  ? "(I will attach the bill photo/PDF in this chat)"
+                  : "",
+              ]
+                .filter(Boolean)
+                .join("\n")
+            );
+            if (!waQuoteUrl) return null;
+            return (
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-[#25D366]/60 bg-[#25D366]/15 text-white hover:bg-[#25D366]/25 hover:text-white"
+              >
+                <a href={waQuoteUrl} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                  {locale === "hi" ? "WhatsApp पर भेजें" : "Send on WhatsApp"}
+                </a>
+              </Button>
+            );
+          })()}
           <Button
             asChild
             size="lg"
@@ -1010,6 +1059,30 @@ export function QuotationCheckerTool() {
                 </DialogDescription>
               </DialogHeader>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
+                {(() => {
+                  const waConfirmUrl = getWhatsAppUrl(
+                    [
+                      "Namaste SahiDaam! I raised a quotation review request:",
+                      `Ref: ${submittedRef}`,
+                      `Name: ${customerName.trim()}`,
+                      `Category: ${selectedCategory.title.en}`,
+                      quotedAmount ? `Quote: ${formatINR(Number(quotedAmount))}` : "",
+                      `City: ${customerCity}`,
+                      `Missing points: ${missingChecks.length}`,
+                    ]
+                      .filter(Boolean)
+                      .join("\n")
+                  );
+                  if (!waConfirmUrl) return null;
+                  return (
+                    <Button asChild className="bg-[#11392F] hover:bg-[#0b261f]">
+                      <a href={waConfirmUrl} target="_blank" rel="noopener noreferrer">
+                        <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                        {locale === "hi" ? "WhatsApp पर भेजें" : "Send on WhatsApp"}
+                      </a>
+                    </Button>
+                  );
+                })()}
                 <Button variant="outline" onClick={() => setRequestOpen(false)}>
                   {locale === "hi" ? "बंद करें" : "Close"}
                 </Button>
@@ -1050,15 +1123,55 @@ export function QuotationCheckerTool() {
               </div>
 
               <div className="space-y-3">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="dr-name">
+                      {locale === "hi" ? "आपका पूरा नाम *" : "Your Name *"}
+                    </Label>
+                    <Input
+                      id="dr-name"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      placeholder="e.g. Rahul Verma"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="dr-phone">
+                      {locale === "hi"
+                        ? "WhatsApp / मोबाइल *"
+                        : "WhatsApp / Mobile *"}
+                    </Label>
+                    <div className="flex">
+                      <span className="inline-flex h-11 items-center rounded-l-xl border border-r-0 border-[#cfd9d3] bg-[#f4f7f5] px-2.5 text-xs font-semibold text-[#11392F]">
+                        +91
+                      </span>
+                      <Input
+                        id="dr-phone"
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={10}
+                        value={customerPhone}
+                        onChange={(e) =>
+                          setCustomerPhone(e.target.value.replace(/\D/g, "").slice(0, 10))
+                        }
+                        placeholder="10-digit number"
+                        className="rounded-l-none"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="dr-name">
-                    {locale === "hi" ? "आपका नाम (वैकल्पिक)" : "Your Name (Optional)"}
+                  <Label htmlFor="dr-email">
+                    {locale === "hi" ? "ईमेल (वैकल्पिक)" : "Email (Optional)"}
                   </Label>
                   <Input
-                    id="dr-name"
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g. Aarav"
+                    id="dr-email"
+                    type="email"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    placeholder="you@example.com"
                   />
                 </div>
                 <IndiaLocationSelect
@@ -1067,6 +1180,11 @@ export function QuotationCheckerTool() {
                   value={customerCity}
                   onChange={setCustomerCity}
                 />
+                <p className="text-[11.5px] font-medium text-[#355249]">
+                  {locale === "hi"
+                    ? "हम आपको स्पैम नहीं करते — आपका नंबर और ईमेल केवल आपके इस अनुरोध पर कॉल/मैसेज करने के लिए उपयोग होंगे।"
+                    : "We don’t spam you — your number and email are used only to call or message you regarding your request."}
+                </p>
               </div>
 
               <div className="space-y-1.5">

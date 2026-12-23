@@ -23,6 +23,50 @@ export function SiteFooter() {
             <p className="max-w-sm text-sm leading-relaxed text-[#cfe2da]">
               {t.footer.intro}
             </p>
+            <a
+              href={siteConfig.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow SahiDaam on Instagram"
+              className="inline-flex w-fit items-center gap-2.5 rounded-xl border border-[#2d6d5c] bg-[#1a5143] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#F3C755]/60 hover:text-[#F3C755]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0"
+              >
+                <defs>
+                  <radialGradient id="sd-ig-grad" cx="30%" cy="107%" r="150%">
+                    <stop offset="0%" stopColor="#fdf497" />
+                    <stop offset="5%" stopColor="#fdf497" />
+                    <stop offset="45%" stopColor="#fd5949" />
+                    <stop offset="60%" stopColor="#d6249f" />
+                    <stop offset="90%" stopColor="#285AEB" />
+                  </radialGradient>
+                </defs>
+                <rect width="24" height="24" rx="6" fill="url(#sd-ig-grad)" />
+                <rect
+                  x="5.5"
+                  y="5.5"
+                  width="13"
+                  height="13"
+                  rx="3.8"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.7"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3.2"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.7"
+                />
+                <circle cx="15.8" cy="8.2" r="1" fill="#FFFFFF" />
+              </svg>
+              <span>@sahidaam.in</span>
+            </a>
           </div>
 
           {/* Quick Links */}

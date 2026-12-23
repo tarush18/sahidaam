@@ -112,6 +112,7 @@ export default function RootLayout({
                 "Independent consumer advisory for buying decisions, repair quotations, warranties and servicing in India.",
               areaServed: { "@type": "Country", name: "India" },
               knowsLanguage: ["en-IN", "hi-IN"],
+              sameAs: [siteConfig.social.instagram],
             },
             {
               "@context": "https://schema.org",

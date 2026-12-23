@@ -33,6 +33,8 @@ import {
 import { DynamicIcon } from "@/components/shared/dynamic-icon";
 import { IndiaLocationSelect } from "@/components/shared/india-location-select";
 import { ValidatedFileUpload } from "@/components/shared/validated-file-upload";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-float";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { mockServices } from "@/mocks/services";
 import { mockCategories } from "@/mocks/categories";
 import { useLocale } from "@/hooks/use-locale";
@@ -88,6 +90,12 @@ export function AdvisoryWizard() {
     city: "",
     productLink: "",
     problemDescription: "",
+  });
+  const [contact, setContact] = useState({
+    fullName: "",
+    phone: "",
+    email: "",
+    preferredChannel: "whatsapp" as "whatsapp" | "phone" | "email",
   });
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
@@ -221,6 +229,20 @@ export function AdvisoryWizard() {
         : Boolean(answers[field.key]?.trim())
     );
 
+  const phoneRequired =
+    contact.preferredChannel === "whatsapp" || contact.preferredChannel === "phone";
+  const emailRequired = contact.preferredChannel === "email";
+  const phoneFilled = contact.phone.trim().length > 0;
+  const emailFilled = contact.email.trim().length > 0;
+  const phoneValid = phoneRequired
+    ? /^[6-9]\d{9}$/.test(contact.phone.trim())
+    : !phoneFilled || /^[6-9]\d{9}$/.test(contact.phone.trim());
+  const emailValid = emailRequired
+    ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email.trim())
+    : !emailFilled || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email.trim());
+  const contactComplete =
+    contact.fullName.trim().length >= 2 && phoneValid && emailValid;
+
   const canContinue =
     (step === 1 && Boolean(serviceSlug)) ||
     (step === 2 && Boolean(categorySlug)) ||
@@ -348,7 +370,33 @@ export function AdvisoryWizard() {
 
   const handleDemoSubmit = () => {
     if (!serviceSlug || !categorySlug || !selectedService || !selectedCategory) return;
+    if (!contactComplete) {
+      setTouched((prev) => ({
+        ...prev,
+        contactName: true,
+        contactPhone: true,
+        contactEmail: true,
+      }));
+      setStepError(
+        emailRequired
+          ? locale === "hi"
+            ? "कृपया अपना नाम और सही ईमेल पता भरें ताकि हम आपको ईमेल कर सकें।"
+            : "Please enter your name and a valid email address so we can reply by email."
+          : locale === "hi"
+            ? "कृपया अपना नाम और सही 10 अंकों का WhatsApp / मोबाइल नंबर भरें।"
+            : "Please enter your name and a valid 10-digit WhatsApp / mobile number so we can reach you."
+      );
+      return;
+    }
     const ref = `SD-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+    const contactSummary = [
+      `Contact Name: ${contact.fullName.trim()}`,
+      contact.phone.trim() ? `WhatsApp / Mobile: +91 ${contact.phone.trim()}` : "",
+      contact.email.trim() ? `Email: ${contact.email.trim()}` : "",
+      `Preferred Reply Channel: ${contact.preferredChannel}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
     const structuredAnswers = currentFields
       .filter((field) => answers[field.key]?.trim())
       .map((field) => `${field.label}: ${answers[field.key].trim()}`)
@@ -358,7 +406,7 @@ export function AdvisoryWizard() {
       id: `req-${crypto.randomUUID()}`,
       referenceCode: ref,
       customerId: "cust-101",
-      customerName: "Website visitor",
+      customerName: contact.fullName.trim(),
       customerCity: details.city,
       serviceSlug,
       categorySlug,
@@ -376,7 +424,9 @@ export function AdvisoryWizard() {
           ? Number(answers.quoteAmount)
           : undefined,
       purchasePrice: answers.purchasePrice ? Number(answers.purchasePrice) : undefined,
-      problemDescription: [details.problemDescription, structuredAnswers].filter(Boolean).join("\n\n"),
+      problemDescription: [details.problemDescription, structuredAnswers, contactSummary]
+        .filter(Boolean)
+        .join("\n\n"),
       productLink: details.productLink || undefined,
       consultationMode: mode || "chat",
       status: "submitted",
@@ -1103,12 +1153,174 @@ export function AdvisoryWizard() {
         ) : null}
 
         {step === 6 ? (
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-6">
+            <div className="space-y-1">
               <h2 className="text-xl font-bold text-[#11392F]">
-                {locale === "hi" ? "अपनी जानकारी की समीक्षा करें" : "Review Your Information"}
+                {locale === "hi"
+                  ? "संपर्क विवरण और समीक्षा"
+                  : "Your Contact Details & Review"}
               </h2>
+              <p className="text-sm text-[#54665f]">
+                {locale === "hi"
+                  ? "सलाह भेजने के लिए कृपया अपना नाम और WhatsApp / मोबाइल नंबर दें।"
+                  : "Tell us where to send your independent advice — WhatsApp is fastest."}
+              </p>
             </div>
+
+            {/* Contact Details Card */}
+            <div className="rounded-2xl border border-[#cde0d5] bg-[#EAF6F0]/60 p-5 sm:p-6 space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label htmlFor="c-name">
+                    {locale === "hi" ? "आपका पूरा नाम *" : "Full Name *"}
+                  </Label>
+                  <Input
+                    id="c-name"
+                    value={contact.fullName}
+                    onBlur={() => markTouched("contactName")}
+                    onChange={(e) => {
+                      setContact({ ...contact, fullName: e.target.value });
+                      setStepError("");
+                    }}
+                    placeholder={locale === "hi" ? "जैसे: राहुल वर्मा" : "e.g. Rahul Verma"}
+                    className={cn(
+                      "bg-white",
+                      touched.contactName &&
+                        contact.fullName.trim().length < 2 &&
+                        "border-red-400 ring-1 ring-red-100 focus-visible:outline-red-600"
+                    )}
+                  />
+                  {touched.contactName && contact.fullName.trim().length < 2 ? (
+                    <p className="text-xs font-medium text-red-600">
+                      {locale === "hi"
+                        ? "कृपया अपना पूरा नाम लिखें।"
+                        : "Please enter your name."}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label>
+                    {locale === "hi"
+                      ? "हम आपसे कहाँ संपर्क करें?"
+                      : "Preferred Way to Reply"}
+                  </Label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(
+                      [
+                        { id: "whatsapp", label: "WhatsApp" },
+                        { id: "phone", label: "Call" },
+                        { id: "email", label: "Email" },
+                      ] as const
+                    ).map((ch) => (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => {
+                          setContact({ ...contact, preferredChannel: ch.id });
+                          setStepError("");
+                        }}
+                        className={cn(
+                          "h-11 rounded-xl border text-xs font-semibold transition-colors cursor-pointer",
+                          contact.preferredChannel === ch.id
+                            ? "border-[#11392F] bg-[#11392F] text-[#F3C755]"
+                            : "border-[#cfd9d3] bg-white text-[#11392F] hover:bg-[#EAF6F0]"
+                        )}
+                      >
+                        {ch.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="c-phone">
+                    {locale === "hi"
+                      ? phoneRequired
+                        ? "WhatsApp / मोबाइल नंबर *"
+                        : "WhatsApp / मोबाइल नंबर (वैकल्पिक)"
+                      : phoneRequired
+                        ? "WhatsApp / Mobile Number *"
+                        : "WhatsApp / Mobile Number (Optional)"}
+                  </Label>
+                  <div className="flex">
+                    <span className="inline-flex h-11 items-center rounded-l-xl border border-r-0 border-[#cfd9d3] bg-[#f4f7f5] px-3 text-sm font-semibold text-[#11392F]">
+                      +91
+                    </span>
+                    <Input
+                      id="c-phone"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={contact.phone}
+                      onBlur={() => markTouched("contactPhone")}
+                      onChange={(e) => {
+                        const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
+                        setContact({ ...contact, phone: digits });
+                        setStepError("");
+                      }}
+                      placeholder="10-digit mobile number"
+                      className={cn(
+                        "rounded-l-none bg-white",
+                        touched.contactPhone &&
+                          !phoneValid &&
+                          "border-red-400 ring-1 ring-red-100 focus-visible:outline-red-600"
+                      )}
+                    />
+                  </div>
+                  {touched.contactPhone && !phoneValid ? (
+                    <p className="text-xs font-medium text-red-600">
+                      {locale === "hi"
+                        ? "कृपया 10 अंकों का सही भारतीय मोबाइल नंबर लिखें।"
+                        : "Enter a valid 10-digit Indian mobile number."}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="c-email">
+                    {locale === "hi"
+                      ? emailRequired
+                        ? "ईमेल पता *"
+                        : "ईमेल पता (वैकल्पिक)"
+                      : emailRequired
+                        ? "Email Address *"
+                        : "Email Address (Optional)"}
+                  </Label>
+                  <Input
+                    id="c-email"
+                    type="email"
+                    value={contact.email}
+                    onBlur={() => markTouched("contactEmail")}
+                    onChange={(e) => {
+                      setContact({ ...contact, email: e.target.value });
+                      setStepError("");
+                    }}
+                    placeholder="you@example.com"
+                    className={cn(
+                      "bg-white",
+                      touched.contactEmail &&
+                        !emailValid &&
+                        "border-red-400 ring-1 ring-red-100 focus-visible:outline-red-600"
+                    )}
+                  />
+                  {touched.contactEmail && !emailValid ? (
+                    <p className="text-xs font-medium text-red-600">
+                      {locale === "hi"
+                        ? "कृपया सही ईमेल पता लिखें।"
+                        : "Enter a valid email address."}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+              <p className="text-[11.5px] font-medium text-[#355249]">
+                {locale === "hi"
+                  ? "हम आपको स्पैम नहीं करते — आपका नंबर और ईमेल केवल आपके इस अनुरोध पर कॉल/मैसेज करने के लिए उपयोग होंगे।"
+                  : "We don’t spam you — your number and email are used only to call or message you regarding your request."}
+              </p>
+            </div>
+
+            {/* Summary Card */}
             <div className="grid gap-4 sm:grid-cols-2 rounded-2xl bg-[#f6faf7] p-5 border border-[#dce6e0] text-sm">
               <div>
                 <p className="text-xs font-semibold text-[#5e726b]">Service</p>
@@ -1169,11 +1381,52 @@ export function AdvisoryWizard() {
               Request Summary Ready ({demoRefCode})
             </h2>
             <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#3e524b]">
-              Your request details have been prepared. Please keep reference {demoRefCode} for follow-up.
+              {locale === "hi"
+                ? `आपकी अनुरोध जानकारी तैयार है (रेफ़रेंस: ${demoRefCode})। तुरंत मानवीय सलाह के लिए इसे नीचे से सीधे WhatsApp पर भेज दें।`
+                : `Your request details are prepared (Ref: ${demoRefCode}). Send it directly on WhatsApp below for a faster human reply.`}
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
+              {(() => {
+                const structuredSummary = [
+                  `Namaste SahiDaam!`,
+                  `Ref: ${demoRefCode}`,
+                  `Name: ${contact.fullName.trim()}`,
+                  `Service: ${selectedService ? lt(selectedService.title) : ""}`,
+                  `Category: ${selectedCategory ? lt(selectedCategory.title) : ""}`,
+                  `City: ${details.city}`,
+                  details.brand || details.model
+                    ? `Product: ${[details.brand, details.model].filter(Boolean).join(" ")}`
+                    : "",
+                  answers.budget ? `Budget: ${formatINR(Number(answers.budget))}` : "",
+                  answers.quoteAmount || answers.repairQuote
+                    ? `Quote: ${formatINR(Number(answers.quoteAmount || answers.repairQuote))}`
+                    : "",
+                  answers.comparisonOptions
+                    ? `Comparison:\n${answers.comparisonOptions}`
+                    : "",
+                  `Question: ${details.problemDescription.trim()}`,
+                  attachments.length > 0
+                    ? `(${attachments.length} document file(s) ready to attach here on WhatsApp)`
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join("\n");
+                const waUrl = getWhatsAppUrl(structuredSummary);
+                if (!waUrl) return null;
+                return (
+                  <Button asChild size="lg" className="bg-[#11392F] hover:bg-[#0b261f]">
+                    <a href={waUrl} target="_blank" rel="noopener noreferrer">
+                      <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+                      {locale === "hi"
+                        ? "यह अनुरोध WhatsApp पर भेजें"
+                        : "Send This Request on WhatsApp"}
+                    </a>
+                  </Button>
+                );
+              })()}
               <Button
                 variant="outline"
+                className="bg-white"
                 onClick={() => {
                   setStep(1);
                   setDetails({
@@ -1186,6 +1439,13 @@ export function AdvisoryWizard() {
                   });
                   setAttachments([]);
                   setAnswers({});
+                  setContact({
+                    fullName: "",
+                    phone: "",
+                    email: "",
+                    preferredChannel: "whatsapp",
+                  });
+                  setTouched({});
                   setMode("");
                   setServiceSlug("");
                   setCategorySlug("");
@@ -1223,7 +1483,11 @@ export function AdvisoryWizard() {
                           : step === 5 && !mode
                             ? "Select a consultation mode to continue"
                             : step === 6
-                              ? "Review the information before confirming"
+                              ? !contactComplete
+                                ? emailRequired
+                                  ? "Enter your name & valid email address to confirm"
+                                  : "Enter your name & 10-digit WhatsApp/mobile number to confirm"
+                                : "Ready to confirm your request"
                               : "Ready for the next step"}
                 </p>
                 <p className="text-xs text-[#63766f]">
@@ -1257,7 +1521,13 @@ export function AdvisoryWizard() {
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 ) : (
-                  <Button type="button" className="flex-1 sm:flex-none" variant="gold" onClick={handleDemoSubmit}>
+                  <Button
+                    type="button"
+                    className="flex-1 sm:flex-none"
+                    variant="gold"
+                    disabled={!contactComplete}
+                    onClick={handleDemoSubmit}
+                  >
                     Confirm Request
                     <CheckCircle2 className="h-4 w-4" />
                   </Button>

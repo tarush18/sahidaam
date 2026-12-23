@@ -4,9 +4,10 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/shared/page-header";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-float";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { SelectNative } from "@/components/ui/select-native";
 import { useLocale } from "@/hooks/use-locale";
 import { useMockStore } from "@/hooks/use-mock-store";
+import { formatWhatsAppDisplay, getWhatsAppUrl } from "@/lib/whatsapp";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Please enter your name"),
@@ -28,6 +30,12 @@ export default function ContactPage() {
   const { locale } = useLocale();
   const { addDemoEnquiry } = useMockStore();
   const [submitted, setSubmitted] = useState(false);
+  const whatsappHref = getWhatsAppUrl(
+    locale === "hi"
+      ? "नमस्ते SahiDaam! मुझे एक सवाल / सुझाव साझा करना है।"
+      : "Namaste SahiDaam! I have a question about your independent advisory."
+  );
+  const whatsappPhone = formatWhatsAppDisplay();
 
   const {
     register,
@@ -69,7 +77,40 @@ export default function ContactPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-12">
+          {whatsappHref ? (
+            <div className="lg:col-span-4 space-y-4">
+              <div className="sd-card p-6 bg-[#EAF6F0] border-[#c4dfd1] space-y-4">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#25D366] text-white">
+                  <WhatsAppIcon className="h-6 w-6" />
+                </span>
+                <div className="space-y-1.5">
+                  <h2 className="text-lg font-bold text-[#11392F]">
+                    {locale === "hi" ? "सीधे WhatsApp पर पूछें" : "Chat on WhatsApp Business"}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-[#3f544c]">
+                    {locale === "hi"
+                      ? "बिल की फ़ोटो, रिपेयर कोटेशन या खरीद सवाल सीधे WhatsApp पर भेजें।"
+                      : "Send your quotation photo, repair bill or buying doubt directly on WhatsApp."}
+                  </p>
+                  
+                </div>
+                <Button asChild className="w-full bg-[#11392F] hover:bg-[#0b261f]">
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                    {locale === "hi" ? "WhatsApp चैट खोलें" : "Open WhatsApp Chat"}
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </Button>
+                <p className="text-[11px] text-[#4c625a]">
+                  {locale === "hi"
+                    ? "हम आपको स्पैम नहीं करते — केवल आपके अनुरोध पर जवाब देते हैं।"
+                    : "We don’t spam you — we reply only to your request."}
+                </p>
+              </div>
+            </div>
+          ) : null}
+
+          <div className={whatsappHref ? "lg:col-span-8" : "lg:col-span-12"}>
             <div className="sd-card p-6 sm:p-8 space-y-6">
               {submitted ? (
                 <div className="rounded-2xl border border-[#b9decb] bg-[#EAF6F0] p-6 space-y-3 text-center">

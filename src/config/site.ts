@@ -24,7 +24,7 @@ export const siteConfig = {
     locationHi: "भारत (ऑनलाइन सलाह — पता कॉन्फ़िगरेबल)",
   },
   social: {
-    instagram: "#instagram-url-placeholder",
+    instagram: "https://www.instagram.com/sahidaam.in/",
     youtube: "#youtube-url-placeholder",
     linkedin: "#linkedin-url-placeholder",
     x: "#x-url-placeholder",
