@@ -1,4 +1,17 @@
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const vercelProductionHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+  process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL?.trim();
+
+function resolveBaseUrl() {
+  if (configuredSiteUrl && /^https?:\/\//.test(configuredSiteUrl)) {
+    return configuredSiteUrl.replace(/\/$/, "");
+  }
+  if (vercelProductionHost) {
+    return `https://${vercelProductionHost.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  }
+  return "http://localhost:3000";
+}
 
 export const siteConfig = {
   brandName: "SahiDaam",
@@ -6,10 +19,7 @@ export const siteConfig = {
   taglineEn: "Your Money. Your Choice. Our Independent Advice.",
   positioningEn: "Independent Buying & Repair Advisor",
   positioningHi: "स्वतंत्र खरीद और रिपेयर सलाहकार",
-  baseUrl:
-    configuredSiteUrl && /^https?:\/\//.test(configuredSiteUrl)
-      ? configuredSiteUrl.replace(/\/$/, "")
-      : "http://localhost:3000",
+  baseUrl: resolveBaseUrl(),
   /**
    * Configurable contact & social placeholders.
    * Replace these before production launch — intentionally kept non-fabricated.
